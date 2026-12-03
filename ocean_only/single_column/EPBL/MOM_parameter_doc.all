@@ -1806,6 +1806,11 @@ TRACER_ADVECTION_SCHEME = "PLM" ! default = "PLM"
                                 !   PLM    - Piecewise Linear Method
                                 !   PPM:H3 - Piecewise Parabolic Method (Huyhn 3rd order)
                                 !   PPM    - Piecewise Parabolic Method (Colella-Woodward)
+TRACER_ADVECT_ANSWER_DATE = 20261231 ! default = 20261231
+                                ! The vintage of the expressions to use for tracer advection.  Values of
+                                ! 20261231 or below recover the original answers for PPM tracer advection
+                                ! schemes, while higher values use more efficient forms of the same expressions
+                                ! that replace divisions by constants with multiplication by their reciprocals.
 
 ! === module MOM_tracer_hor_diff ===
 KHTR = 600.0                    !   [m2 s-1] default = 0.0
