@@ -280,11 +280,16 @@ OBC_RAMP_TIMESCALE = 1.0        !   [days] default = 1.0
                                 ! If RAMP_OBCS is true, this sets the ramping timescale.
 OBC_TIDE_N_CONSTITUENTS = 0     ! default = 0
                                 ! Number of tidal constituents being added to the open boundary.
-EXTERIOR_OBC_BUG = True         !   [Boolean] default = True
+EXTERIOR_OBC_BUG = False        !   [Boolean] default = False
                                 ! If true, recover a bug in barotropic solver and other routines when boundary
                                 ! contitions interior to the domain are used.
-OBC_HOR_INDEXING_BUG = True     !   [Boolean] default = True
+OBC_HOR_INDEXING_BUG = False    !   [Boolean] default = False
                                 ! If true, recover set of a horizontal indexing bugs in the OBC code.
+OBC_SEGMENT_END_DZ_BUG = True   !   [Boolean] default = True
+                                ! If true, recover a bug that uses the average of the total depths inside and
+                                ! beyond the end of an OBC segment at the last vorticity point of the segment,
+                                ! rather than the depth inside the segment, when fitting OBC data at vorticity
+                                ! points to the bathymetry.  This is only used if OBC_HOR_INDEXING_BUG is false.
 OBC_TEMP_SALT_NEEDED_BUG = True !   [Boolean] default = True
                                 ! If true, recover a bug that OBC temperature and salinity can be ignored even
                                 ! if they are registered tracers in the rest of the model.
@@ -354,7 +359,7 @@ OBC_REMAPPING_USE_OM4_SUBCELLS = True !   [Boolean] default = True
                                 ! If true, use the OM4 remapping-via-subcells algorithm for neutral diffusion.
                                 ! See REMAPPING_USE_OM4_SUBCELLS for more details. We recommend setting this
                                 ! option to false.
-OBC_PROJECTION_BUG = True       !   [Boolean] default = True
+OBC_PROJECTION_BUG = False      !   [Boolean] default = False
                                 ! If false, use only interior ocean points at OBCs to specify several
                                 ! calculations at OBC points, and it avoids applying a land mask at the bay-like
                                 ! intersection of orthogonal OBC segments.  Otherwise the calculation of terms
@@ -622,10 +627,7 @@ VELOCITY_CONFIG = "zero"        ! default = "zero"
                                 !     USER - call a user modified routine.
 ODA_INCUPD = False              !   [Boolean] default = False
                                 ! If true, oda incremental updates will be applied everywhere in the domain.
-OBC_TS_RESERVOIR_INIT_BUG = True !   [Boolean] default = True
-                                ! If true, set the OBC temperature and salinity reservoirs at the startup of a
-                                ! new run from initial values that are set before remapping.
-OBC_RESERVOIR_INIT_BUG = True   !   [Boolean] default = True
+OBC_RESERVOIR_INIT_BUG = False  !   [Boolean] default = False
                                 ! If true, set the OBC tracer reservoirs at the startup of a new run from the
                                 ! interior tracer concentrations regardless of properties that may be explicitly
                                 ! specified for the reservoir concentrations.
@@ -770,16 +772,13 @@ VERY_SMALL_FREQUENCY = 1.0E-17  !   [s-1] default = 1.0E-17
 USE_STANLEY_ISO = False         !   [Boolean] default = False
                                 ! If true, turn on Stanley SGS T variance parameterization in isopycnal slope
                                 ! code.
-MIXING_COEFS_OBC_BUG = True     !   [Boolean] default = True
+MIXING_COEFS_OBC_BUG = False    !   [Boolean] default = False
                                 ! If false, use only interior data for thickness weighting in lateral mixing
                                 ! coefficient calculations and to calculate stratification and other fields at
                                 ! open boundary condition faces.
 RESOLN_FUNCTION_OBC_BUG = True  !   [Boolean] default = True
                                 ! If false, use only interior data for calculating the resolution functions at
                                 ! open boundary condition faces and vertices.
-KD_SMOOTH = 1.0E-06             !   [m2 s-1] default = 1.0E-06
-                                ! A diapycnal diffusivity that is used to interpolate more sensible values of T
-                                ! & S into thin layers.
 USE_QG_LEITH_GM = False         !   [Boolean] default = False
                                 ! If true, use the QG Leith viscosity as the GM coefficient.
 
@@ -885,6 +884,9 @@ DETANGLE_INTERFACES = False     !   [Boolean] default = False
 KHTH_SLOPE_MAX = 0.01           !   [nondim] default = 0.01
                                 ! A slope beyond which the calculated isopycnal slope is not reliable and is
                                 ! scaled away.
+KD_SMOOTH = 1.0E-06             !   [m2 s-1] default = 1.0E-06
+                                ! A diapycnal diffusivity that is used to interpolate more sensible values of T
+                                ! & S into thin layers.
 KHTH_USE_FGNV_STREAMFUNCTION = False !   [Boolean] default = False
                                 ! If true, use the streamfunction formulation of Ferrari et al., 2010, which
                                 ! effectively emphasizes graver vertical modes by smoothing in the vertical.
@@ -1281,16 +1283,16 @@ NONLIN_BT_CONT_UPDATE_PERIOD = 1 ! default = 1
                                 ! If NONLINEAR_BT_CONTINUITY is true, this is the number of barotropic time
                                 ! steps between updates to the face areas, or 0 to update only before the
                                 ! barotropic stepping.
-BT_PROJECT_VELOCITY = True      !   [Boolean] default = False
+BT_PROJECT_VELOCITY = True      !   [Boolean] default = True
                                 ! If true, step the barotropic velocity first and project out the velocity
                                 ! tendency by 1+BEBT when calculating the transport.  The default (false) is to
                                 ! use a predictor continuity step to find the pressure field, and then to do a
                                 ! corrector continuity step using a weighted average of the old and new
                                 ! velocities, with weights of (1-BEBT) and BEBT.
-BT_NONLIN_STRESS = False        !   [Boolean] default = False
+BT_NONLIN_STRESS = False        !   [Boolean] default = True
                                 ! If true, use the full depth of the ocean at the start of the barotropic step
                                 ! when calculating the surface stress contribution to the barotropic
-                                ! acclerations.  Otherwise use the depth based on bathyT.
+                                ! accelerations.  Otherwise use the depth based on bathyT.
 DYNAMIC_SURFACE_PRESSURE = False !   [Boolean] default = False
                                 ! If true, add a dynamic pressure due to a viscous ice shelf, for instance.
 BT_CORIOLIS_SCALE = 1.0         !   [nondim] default = 1.0
@@ -1407,7 +1409,7 @@ INTWAVE_REMAPPING_USE_OM4_SUBCELLS = True !   [Boolean] default = True
 
 ! === module MOM_diabatic_driver ===
 ! The following parameters are used for diabatic processes.
-USE_LEGACY_DIABATIC_DRIVER = True !   [Boolean] default = True
+USE_LEGACY_DIABATIC_DRIVER = False !   [Boolean] default = False
                                 ! If true, use a legacy version of the diabatic subroutine. This is temporary
                                 ! and is needed to avoid change in answers.
 ENERGETICS_SFC_PBL = False      !   [Boolean] default = False

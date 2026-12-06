@@ -367,10 +367,6 @@ EQN_OF_STATE = "WRIGHT"         ! default = "WRIGHT_FULL"
                                 ! Currently, the valid choices are "LINEAR", "UNESCO", "JACKETT_MCD", "WRIGHT",
                                 ! "WRIGHT_REDUCED", "WRIGHT_FULL", "NEMO", "ROQUET_RHO", "ROQUET_SPV" and
                                 ! "TEOS10".  This is only used if USE_EOS is true.
-USE_WRIGHT_2ND_DERIV_BUG = False !   [Boolean] default = False
-                                ! If true, use a bug in the calculation of the second derivatives of density
-                                ! with temperature and with temperature and pressure that causes some terms to
-                                ! be only 2/3 of what they should be.
 EOS_QUADRATURE = False          !   [Boolean] default = False
                                 ! If true, always use the generic (quadrature) code code for the integrals of
                                 ! density.
@@ -1141,7 +1137,7 @@ USE_STANLEY_ISO = False         !   [Boolean] default = False
                                 ! code.
 RESOLN_N2_FILTER_DEPTH = -1.0   !   [m] default = -1.0
                                 ! The depth below which N2 is monotonized to avoid stratification artifacts from
-                                ! altering the equivalent barotropic mode structure.  This monotonzization is
+                                ! altering the equivalent barotropic mode structure.  This monotonization is
                                 ! disabled if this parameter is negative.
 VISBECK_MAX_SLOPE = 0.0         !   [nondim] default = 0.0
                                 ! If non-zero, is an upper bound on slopes used in the Visbeck formula for
@@ -1733,16 +1729,16 @@ GRADUAL_BT_ICS = False          !   [Boolean] default = False
 BT_USE_VISC_REM_U_UH0 = False   !   [Boolean] default = False
                                 ! If true, use the viscous remnants when estimating the barotropic velocities
                                 ! that were used to calculate uh0 and vh0.  False is probably the better choice.
-BT_PROJECT_VELOCITY = True      !   [Boolean] default = False
+BT_PROJECT_VELOCITY = True      !   [Boolean] default = True
                                 ! If true, step the barotropic velocity first and project out the velocity
                                 ! tendency by 1+BEBT when calculating the transport.  The default (false) is to
                                 ! use a predictor continuity step to find the pressure field, and then to do a
                                 ! corrector continuity step using a weighted average of the old and new
                                 ! velocities, with weights of (1-BEBT) and BEBT.
-BT_NONLIN_STRESS = False        !   [Boolean] default = False
+BT_NONLIN_STRESS = False        !   [Boolean] default = True
                                 ! If true, use the full depth of the ocean at the start of the barotropic step
                                 ! when calculating the surface stress contribution to the barotropic
-                                ! acclerations.  Otherwise use the depth based on bathyT.
+                                ! accelerations.  Otherwise use the depth based on bathyT.
 DYNAMIC_SURFACE_PRESSURE = True !   [Boolean] default = False
                                 ! If true, add a dynamic pressure due to a viscous ice shelf, for instance.
 ICE_LENGTH_DYN_PSURF = 1.0E+04  !   [m] default = 1.0E+04
@@ -1916,7 +1912,7 @@ INTWAVE_REMAPPING_USE_OM4_SUBCELLS = True !   [Boolean] default = True
 
 ! === module MOM_diabatic_driver ===
 ! The following parameters are used for diabatic processes.
-USE_LEGACY_DIABATIC_DRIVER = True !   [Boolean] default = True
+USE_LEGACY_DIABATIC_DRIVER = True !   [Boolean] default = False
                                 ! If true, use a legacy version of the diabatic subroutine. This is temporary
                                 ! and is needed to avoid change in answers.
 ENERGETICS_SFC_PBL = True       !   [Boolean] default = False
@@ -2410,7 +2406,7 @@ EPBL_MLD_BISECTION = True       !   [Boolean] default = False
                                 ! mixed layer depth.  Otherwise use the false position after a maximum and
                                 ! minimum bound have been evaluated and the returned value or bisection before
                                 ! this.
-EPBL_MLD_ITER_BUG = True        !   [Boolean] default = True
+EPBL_MLD_ITER_BUG = True        !   [Boolean] default = False
                                 ! If true, use buggy logic that gives the wrong bounds for the next iteration
                                 ! when successive guesses increase by exactly EPBL_MLD_TOLERANCE.
 EPBL_MLD_MAX_ITS = 20           ! default = 20
@@ -2604,10 +2600,6 @@ NDIFF_REF_PRES = -1.0           !   [Pa] default = -1.0
 NDIFF_INTERIOR_ONLY = False     !   [Boolean] default = False
                                 ! If true, only applies neutral diffusion in the ocean interior.  That is, the
                                 ! algorithm will exclude the surface and bottom boundary layers.
-NDIFF_USE_UNMASKED_TRANSPORT_BUG = False !   [Boolean] default = False
-                                ! If true, use an older form for the accumulation of neutral-diffusion
-                                ! transports that were unmasked, as used prior to Jan 2018. This is not
-                                ! recommended.
 NDIFF_ANSWER_DATE = 20181231    ! default = 20181231
                                 ! The vintage of the order of arithmetic to use for the neutral diffusion.
                                 ! Values of 20240330 or below recover the answers from the original form of the
