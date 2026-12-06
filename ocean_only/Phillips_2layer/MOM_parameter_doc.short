@@ -188,6 +188,10 @@ VELOCITY_CONFIG = "phillips"    ! default = "zero"
                                 !     rossby_front - a mixed layer front in thermal wind balance.
                                 !     soliton - Equatorial Rossby soliton.
                                 !     USER - call a user modified routine.
+PHILLIPS_ANSWER_DATE = 20241201 ! default = 99991231
+                                ! The vintage of the expressions in the Phillips_initialization code.  Values
+                                ! below 20250101 recover the answers from the end of 2018, while higher values
+                                ! use mathematically equivalent expressions that are fully rescalable.
 SPONGE = True                   !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain. The exact location and
                                 ! properties of those sponges are specified via SPONGE_CONFIG.
@@ -303,12 +307,10 @@ HMIX_FIXED = 20.0               !   [m]
 BOUND_BT_CORRECTION = True      !   [Boolean] default = False
                                 ! If true, the corrective pseudo mass-fluxes into the barotropic solver are
                                 ! limited to values that require less than maxCFL_BT_cont to be accommodated.
-BT_PROJECT_VELOCITY = True      !   [Boolean] default = False
-                                ! If true, step the barotropic velocity first and project out the velocity
-                                ! tendency by 1+BEBT when calculating the transport.  The default (false) is to
-                                ! use a predictor continuity step to find the pressure field, and then to do a
-                                ! corrector continuity step using a weighted average of the old and new
-                                ! velocities, with weights of (1-BEBT) and BEBT.
+BT_NONLIN_STRESS = False        !   [Boolean] default = True
+                                ! If true, use the full depth of the ocean at the start of the barotropic step
+                                ! when calculating the surface stress contribution to the barotropic
+                                ! accelerations.  Otherwise use the depth based on bathyT.
 BEBT = 0.2                      !   [nondim] default = 0.1
                                 ! BEBT determines whether the barotropic time stepping uses the forward-backward
                                 ! time-stepping scheme or a backward Euler scheme. BEBT is valid in the range

@@ -1460,10 +1460,6 @@ MASS_WEIGHT_IN_PRESSURE_GRADIENT_TOP = True !   [Boolean] default = True
                                 ! If true and MASS_WEIGHT_IN_PRESSURE_GRADIENT is true, use mass weighting when
                                 ! interpolating T/S for integrals near the top of the water column in FV
                                 ! pressure gradient calculations.
-MASS_WEIGHT_IN_PGF_NONBOUS_BUG = False !   [Boolean] default = False
-                                ! If true, use a masking bug in non-Boussinesq calculations with mass weighting
-                                ! when interpolating T/S for integrals near the bathymetry in FV pressure
-                                ! gradient calculations.
 MASS_WEIGHT_IN_PGF_VANISHED_ONLY = False !   [Boolean] default = False
                                 ! If true, use mass weighting when interpolating T/S for integrals only if one
                                 ! side is vanished according to RESET_INTXPA_H_NONVANISHED.
@@ -1683,16 +1679,16 @@ GRADUAL_BT_ICS = False          !   [Boolean] default = False
 BT_USE_VISC_REM_U_UH0 = False   !   [Boolean] default = False
                                 ! If true, use the viscous remnants when estimating the barotropic velocities
                                 ! that were used to calculate uh0 and vh0.  False is probably the better choice.
-BT_PROJECT_VELOCITY = True      !   [Boolean] default = False
+BT_PROJECT_VELOCITY = True      !   [Boolean] default = True
                                 ! If true, step the barotropic velocity first and project out the velocity
                                 ! tendency by 1+BEBT when calculating the transport.  The default (false) is to
                                 ! use a predictor continuity step to find the pressure field, and then to do a
                                 ! corrector continuity step using a weighted average of the old and new
                                 ! velocities, with weights of (1-BEBT) and BEBT.
-BT_NONLIN_STRESS = False        !   [Boolean] default = False
+BT_NONLIN_STRESS = False        !   [Boolean] default = True
                                 ! If true, use the full depth of the ocean at the start of the barotropic step
                                 ! when calculating the surface stress contribution to the barotropic
-                                ! acclerations.  Otherwise use the depth based on bathyT.
+                                ! accelerations.  Otherwise use the depth based on bathyT.
 BT_RHO_LINEARIZED = 1035.0      !   [kg m-3] default = 1035.0
                                 ! A density that is used to convert total water column thicknesses into mass in
                                 ! non-Boussinesq mode with linearized options in the barotropic solver or when
@@ -1878,7 +1874,7 @@ ACCURATE_NONBOUS_THICK_CELLO = False !   [Boolean] default = False
 
 ! === module MOM_diabatic_driver ===
 ! The following parameters are used for diabatic processes.
-USE_LEGACY_DIABATIC_DRIVER = False !   [Boolean] default = True
+USE_LEGACY_DIABATIC_DRIVER = False !   [Boolean] default = False
                                 ! If true, use a legacy version of the diabatic subroutine. This is temporary
                                 ! and is needed to avoid change in answers.
 ENERGETICS_SFC_PBL = True       !   [Boolean] default = False
@@ -2165,7 +2161,7 @@ USE_JACKSON_PARAM = True        !   [Boolean] default = False
 VERTEX_SHEAR = True             !   [Boolean] default = False
                                 ! If true, do the calculations of the shear-driven mixing at the cell vertices
                                 ! (i.e., the vorticity points).
-VERTEX_SHEAR_VISCOSITY_BUG = False !   [Boolean] default = True
+VERTEX_SHEAR_VISCOSITY_BUG = False !   [Boolean] default = False
                                 ! If true, use a bug in vertex shear that zeros out viscosities at vertices on
                                 ! coastlines.
 VERTEX_SHEAR_GEOMETRIC_MEAN = True !   [Boolean] default = False
@@ -2376,7 +2372,7 @@ EPBL_MLD_BISECTION = False      !   [Boolean] default = False
                                 ! mixed layer depth.  Otherwise use the false position after a maximum and
                                 ! minimum bound have been evaluated and the returned value or bisection before
                                 ! this.
-EPBL_MLD_ITER_BUG = True        !   [Boolean] default = True
+EPBL_MLD_ITER_BUG = True        !   [Boolean] default = False
                                 ! If true, use buggy logic that gives the wrong bounds for the next iteration
                                 ! when successive guesses increase by exactly EPBL_MLD_TOLERANCE.
 EPBL_MLD_MAX_ITS = 20           ! default = 20

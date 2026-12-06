@@ -309,12 +309,10 @@ VEL_UNDERFLOW = 1.0E-30         !   [m s-1] default = 0.0
 BOUND_BT_CORRECTION = True      !   [Boolean] default = False
                                 ! If true, the corrective pseudo mass-fluxes into the barotropic solver are
                                 ! limited to values that require less than maxCFL_BT_cont to be accommodated.
-BT_PROJECT_VELOCITY = True      !   [Boolean] default = False
-                                ! If true, step the barotropic velocity first and project out the velocity
-                                ! tendency by 1+BEBT when calculating the transport.  The default (false) is to
-                                ! use a predictor continuity step to find the pressure field, and then to do a
-                                ! corrector continuity step using a weighted average of the old and new
-                                ! velocities, with weights of (1-BEBT) and BEBT.
+BT_NONLIN_STRESS = False        !   [Boolean] default = True
+                                ! If true, use the full depth of the ocean at the start of the barotropic step
+                                ! when calculating the surface stress contribution to the barotropic
+                                ! accelerations.  Otherwise use the depth based on bathyT.
 BT_THICK_SCHEME = "HYBRID"      ! default = "FROM_BT_CONT"
                                 ! A string describing the scheme that is used to set the open face areas used
                                 ! for barotropic transport and the relative weights of the accelerations. Valid
