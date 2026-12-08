@@ -2152,6 +2152,11 @@ MAX_SALT_DIFF_SALT_FINGERS = 1.0E-04 !   [m2 s-1] default = 1.0E-04
 KV_MOLECULAR = 1.5E-06          !   [m2 s-1] default = 1.5E-06
                                 ! Molecular viscosity for calculation of fluxes under double-diffusive
                                 ! convection.
+DOUBLE_DIFFUSION_ANSWER_DATE = 20261231 ! default = 20261231
+                                ! The vintage of the expressions for setting the double diffusive diffusivity.
+                                ! Values of 20261231 or below recover the original answers, while higher values
+                                ! use a refactored version of double_diffusion() with one less division per grid
+                                ! point where it is active.
 
 ! === module MOM_kappa_shear ===
 ! Parameterization of shear-driven turbulence following Jackson, Hallberg and Legg, JPO 2008
