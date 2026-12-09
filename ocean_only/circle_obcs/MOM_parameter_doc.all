@@ -1180,6 +1180,10 @@ FRICTWORK_BUG = False           !   [Boolean] default = False
                                 ! If true, retain an answer-changing bug in calculating the FrictWork, which
                                 ! cancels the h in thickness flux and the h at velocity point. This is not
                                 ! recommended.
+BETTER_FRICTWORK = False        !   [Boolean] default = False
+                                ! If true calculate the friction velocity work terms more efficiently with far
+                                ! fewer divisions, in a form that is mathematically equivalent to the case with
+                                ! FrictWork_bug = .false.
 OBC_SPECIFIED_STRAIN_BUG = True !   [Boolean] default = True
                                 ! If true, recover a bug that specified shear strain option at open boundaries
                                 ! cannot be applied.
