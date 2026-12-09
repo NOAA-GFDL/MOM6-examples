@@ -1675,6 +1675,12 @@ RESTRAT_SCHEME = "FOX-KEMPER"   ! default = "FOX-KEMPER"
                                 !    BODNER23   - Bodner et al. (2023), ALE mode only
                                 !    ZHANG23    - Zhang et al. (2023), ALE mode only
 MLE%
+ML_RESTRAT_ANSWER_DATE = 20261231 ! default = 20261231
+                                ! The vintage of the order of arithmetic and expressions in the mixed layer
+                                ! restrat calculations.  Values below 20240201 recover the answers from the end
+                                ! of 2023, while higher values use the new cuberoot function in the Bodner code
+                                ! to avoid needing to undo dimensional rescaling.  Values above 20261231 set the
+                                ! eddy growth timescale by calling growth_time().
 %MLE
 FOX_KEMPER_ML_RESTRAT_COEF = 20.0 !   [nondim] default = 0.0
                                 ! A nondimensional coefficient that is proportional to the ratio of the

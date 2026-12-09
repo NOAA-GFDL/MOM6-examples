@@ -1802,6 +1802,12 @@ RESTRAT_SCHEME = "BODNER23"     ! default = "BODNER23"
                                 !    BODNER23   - Bodner et al. (2023), ALE mode only
                                 !    ZHANG23    - Zhang et al. (2023), ALE mode only
 MLE%
+ML_RESTRAT_ANSWER_DATE = 20231231 ! default = 20231231
+                                ! The vintage of the order of arithmetic and expressions in the mixed layer
+                                ! restrat calculations.  Values below 20240201 recover the answers from the end
+                                ! of 2023, while higher values use the new cuberoot function in the Bodner code
+                                ! to avoid needing to undo dimensional rescaling.  Values above 20261231 set the
+                                ! eddy growth timescale by calling growth_time().
 CR = 0.0175                     !   [nondim] default = 0.0
                                 ! The efficiency coefficient in eq 27 of Bodner et al., 2023.
 BODNER_NSTAR = 0.066            !   [nondim] default = 0.066
