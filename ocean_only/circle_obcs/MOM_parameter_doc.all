@@ -290,6 +290,10 @@ OBC_SEGMENT_END_DZ_BUG = True   !   [Boolean] default = True
                                 ! beyond the end of an OBC segment at the last vorticity point of the segment,
                                 ! rather than the depth inside the segment, when fitting OBC data at vorticity
                                 ! points to the bathymetry.  This is only used if OBC_HOR_INDEXING_BUG is false.
+OBC_RESERVOIR_INIT_BUG = False  !   [Boolean] default = False
+                                ! If true, set the OBC tracer reservoirs at the startup of a new run from the
+                                ! interior tracer concentrations regardless of properties that may be explicitly
+                                ! specified for the reservoir concentrations.
 OBC_TEMP_SALT_NEEDED_BUG = True !   [Boolean] default = True
                                 ! If true, recover a bug that OBC temperature and salinity can be ignored even
                                 ! if they are registered tracers in the rest of the model.
@@ -627,20 +631,16 @@ VELOCITY_CONFIG = "zero"        ! default = "zero"
                                 !     USER - call a user modified routine.
 ODA_INCUPD = False              !   [Boolean] default = False
                                 ! If true, oda incremental updates will be applied everywhere in the domain.
-OBC_RESERVOIR_INIT_BUG = False  !   [Boolean] default = False
-                                ! If true, set the OBC tracer reservoirs at the startup of a new run from the
-                                ! interior tracer concentrations regardless of properties that may be explicitly
-                                ! specified for the reservoir concentrations.
 OBC_USER_CONFIG = "none"        ! default = "none"
                                 ! A string that sets how the user code is invoked to set open boundary data:
-                                !    DOME - specified inflow on northern boundary
-                                !    dyed_channel - supercritical with dye on the inflow boundary
-                                !    dyed_obcs - circle_obcs with dyes on the open boundaries
-                                !    Kelvin - barotropic Kelvin wave forcing on the western boundary
-                                !    shelfwave - Flather with shelf wave forcing on western boundary
-                                !    supercritical - now only needed here for the allocations
-                                !    tidal_bay - Flather with tidal forcing on eastern boundary
-                                !    USER - user specified
+                                !     DOME          - specified inflow on northern boundary
+                                !     dyed_channel  - supercritical with dye on the inflow boundary
+                                !     dyed_obcs     - circle_obcs with dyes on the open boundaries
+                                !     Kelvin        - barotropic Kelvin wave forcing on the western boundary
+                                !     shelfwave     - Flather with shelf wave forcing on western boundary
+                                !     supercritical - now only needed here for the allocations
+                                !     tidal_bay     - Flather with tidal forcing on eastern boundary
+                                !     USER          - user specified
 
 ! === module MOM_diag_mediator ===
 NUM_DIAG_COORDS = 1             ! default = 1
