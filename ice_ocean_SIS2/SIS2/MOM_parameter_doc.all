@@ -1270,6 +1270,10 @@ FRICTWORK_BUG = False           !   [Boolean] default = False
                                 ! If true, retain an answer-changing bug in calculating the FrictWork, which
                                 ! cancels the h in thickness flux and the h at velocity point. This is not
                                 ! recommended.
+BETTER_FRICTWORK = False        !   [Boolean] default = False
+                                ! If true calculate the friction velocity work terms more efficiently with far
+                                ! fewer divisions, in a form that is mathematically equivalent to the case with
+                                ! FrictWork_bug = .false.
 
 ! === module MOM_vert_friction ===
 VERT_FRICTION_ANSWER_DATE = 99991231 ! default = 99991231
