@@ -1140,6 +1140,10 @@ USE_CONT_THICKNESS = False      !   [Boolean] default = False
                                 ! currently only works with split mode.
 LAPLACIAN = False               !   [Boolean] default = False
                                 ! If true, use a Laplacian horizontal viscosity.
+DIV_DAMP = False                !   [Boolean] default = False
+                                ! If true, apply a shear-based Smagorinsky viscosity to damp the divergent
+                                ! component of velocities. This is added on top of any Laplacian or biharmonic
+                                ! viscosity and does not require LAPLACIAN to be true.
 BIHARMONIC = False              !   [Boolean] default = True
                                 ! If true, use a biharmonic horizontal viscosity. BIHARMONIC may be used with
                                 ! LAPLACIAN.
