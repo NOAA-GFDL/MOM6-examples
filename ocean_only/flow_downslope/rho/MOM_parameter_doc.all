@@ -1255,6 +1255,10 @@ KH_SIN_LAT = 0.0                !   [m2 s-1] default = 0.0
                                 ! KH_SIN_LAT*(SIN(LAT)**KH_PWR_OF_SINE).
 SMAGORINSKY_KH = False          !   [Boolean] default = False
                                 ! If true, use a Smagorinsky nonlinear eddy viscosity.
+DIV_DAMP = False                !   [Boolean] default = False
+                                ! If true, apply a shear-based Smagorinsky viscosity to damp the divergent
+                                ! component of velocities. This is added on top of any Laplacian or biharmonic
+                                ! viscosity and does not require LAPLACIAN to be true.
 LEITH_KH = False                !   [Boolean] default = False
                                 ! If true, use a Leith nonlinear eddy viscosity.
 BOUND_KH = True                 !   [Boolean] default = True

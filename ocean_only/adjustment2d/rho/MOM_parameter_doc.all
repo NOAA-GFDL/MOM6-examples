@@ -1256,6 +1256,10 @@ SMAGORINSKY_KH = True           !   [Boolean] default = False
                                 ! If true, use a Smagorinsky nonlinear eddy viscosity.
 SMAG_LAP_CONST = 0.15           !   [nondim] default = 0.0
                                 ! The nondimensional Laplacian Smagorinsky constant, often 0.15.
+DIV_DAMP = False                !   [Boolean] default = False
+                                ! If true, apply a shear-based Smagorinsky viscosity to damp the divergent
+                                ! component of velocities. This is added on top of any Laplacian or biharmonic
+                                ! viscosity and does not require LAPLACIAN to be true.
 LEITH_KH = False                !   [Boolean] default = False
                                 ! If true, use a Leith nonlinear eddy viscosity.
 BOUND_KH = True                 !   [Boolean] default = True
