@@ -1377,10 +1377,11 @@ DYNAMIC_SURFACE_PRESSURE = False !   [Boolean] default = False
                                 ! If true, add a dynamic pressure due to a viscous ice shelf, for instance.
 BT_CORIOLIS_SCALE = 1.0         !   [nondim] default = 1.0
                                 ! A factor by which the barotropic Coriolis anomaly terms are scaled.
-BAROTROPIC_ANSWER_DATE = 99991231 ! default = 99991231
+BAROTROPIC_ANSWER_DATE = 20261231 ! default = 20261231
                                 ! The vintage of the expressions in the barotropic solver. Values below 20190101
                                 ! recover the answers from the end of 2018, while higher values use more
-                                ! efficient or general expressions.
+                                ! efficient or general expressions.  Values of 20270101 or higher replace
+                                ! several divisions by multiplication by their reciprocal.
 VISC_REM_BT_WEIGHT_BUG = True   !   [Boolean] default = True
                                 ! If true, recover a bug in barotropic solver that uses an unnormalized weight
                                 ! function for vertical averages of baroclinic velocity and forcing. Default of
