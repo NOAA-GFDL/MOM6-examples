@@ -145,6 +145,12 @@ P_REF = 2.0E+07                 !   [Pa] default = 2.0E+07
                                 ! The pressure that is used for calculating the coordinate density.  (1 Pa = 1e4
                                 ! dbar, so 2e7 is commonly used.) This is only used if USE_EOS and
                                 ! ENABLE_THERMODYNAMICS are true.
+NONBLOCKING_P_SURF_BUG = True   !   [Boolean] default = True
+                                ! If true, recover a bug in which the non-blocking halo update of the surface
+                                ! pressure is not completed before the halo points of forces%p_surf are copied
+                                ! into tv%p_surf, so that those halo points hold the surface pressure from the
+                                ! previous coupling step, or zeros on the first step after a restart.  This is
+                                ! only used if NONBLOCKING_UPDATES and USE_PSURF_IN_EOS are true
 FIRST_DIRECTION = 0             ! default = 0
                                 ! An integer that indicates which direction goes first in parts of the code that
                                 ! use directionally split updates, with even numbers (or 0) used for x- first
@@ -410,6 +416,12 @@ ENSEMBLE_APPENDIX_PREFIX = ""   ! default = ""
 RESTART_SYMMETRIC_CHECKSUMS = False !   [Boolean] default = False
                                 ! If true, do the restart checksums on all the edge points for a non-reentrant
                                 ! grid.  This requires that SYMMETRIC_MEMORY_ is defined at compile time.
+RESTART_STAGGERED_CHECKSUMS_BUG = True !   [Boolean] default = True
+                                ! If true, recover a bug in which the restart checksums of fields at velocity or
+                                ! corner points are calculated over a range that is shifted one point to the
+                                ! west or south with symmetric memory.  Setting this to false changes the
+                                ! checksums written into the restart files, so restarts written with it true
+                                ! will fail their checksum test unless RESTART_CHECKSUMS_REQUIRED is also false.
 RESTART_UNSIGNED_ZEROS = False  !   [Boolean] default = False
                                 ! If true, convert any negative zeros that would be written to the restart file
                                 ! into ordinary unsigned zeros.  This does not change answers, but it can be
@@ -433,6 +445,8 @@ USE_MARBL_TRACERS = False       !   [Boolean] default = False
                                 ! If true, use the MARBL tracer package.
 USE_REGIONAL_DYES = False       !   [Boolean] default = False
                                 ! If true, use the regional_dyes tracer package.
+USE_FILE_DYES = False           !   [Boolean] default = False
+                                ! If true, use the file dyes tracer package.
 USE_OIL_TRACER = False          !   [Boolean] default = False
                                 ! If true, use the oil_tracer tracer package.
 USE_ADVECTION_TEST_TRACER = False !   [Boolean] default = False
@@ -442,8 +456,7 @@ USE_OCMIP2_CFC = False          !   [Boolean] default = False
 USE_CFC_CAP = False             !   [Boolean] default = False
                                 ! If true, use the MOM_CFC_cap tracer package.
 USE_generic_tracer = False      !   [Boolean] default = False
-                                ! If true and _USE_GENERIC_TRACER is defined as a preprocessor macro, use the
-                                ! MOM_generic_tracer packages.
+                                ! If true, use the MOM_generic_tracer packages.
 USE_PSEUDO_SALT_TRACER = False  !   [Boolean] default = False
                                 ! If true, use the pseudo salt tracer, typically run as a diagnostic.
 USE_BOUNDARY_IMPULSE_TRACER = False !   [Boolean] default = False
@@ -1807,7 +1820,8 @@ KHTR = 0.0                      !   [m2 s-1] default = 0.0
 KHTR_MIN = 0.0                  !   [m2 s-1] default = 0.0
                                 ! The minimum along-isopycnal tracer diffusivity.
 KHTR_MAX = 0.0                  !   [m2 s-1] default = 0.0
-                                ! The maximum along-isopycnal tracer diffusivity.
+                                ! The maximum along-isopycnal tracer diffusivity. Set to a positive value to
+                                ! activate.
 KHTR_PASSIVITY_COEFF = 0.0      !   [nondim] default = 0.0
                                 ! The coefficient that scales deformation radius over grid-spacing in passivity,
                                 ! where passivity is the ratio between along isopycnal mixing of tracers to
