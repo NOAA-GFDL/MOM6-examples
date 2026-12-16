@@ -3810,6 +3810,13 @@
     ! units: W
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {T_hbd_diffy,T_hbd_diffy_xyave}
+"T_varprod_adv"  [Unused]
+    ! modules: {ocean_model,ocean_model_z}
+    ! dimensions: xh, yh, zl
+    ! long_name: Spurious production of T variance due to advection
+    ! units: degC2 m s-1
+    ! cell_methods: xh:mean yh:mean zl:sum area:mean
+    ! variants: {T_varprod_adv,T_varprod_adv_xyave}
 "T_zint"  [Unused]
     ! modules: ocean_model
     ! dimensions: xh, yh
@@ -4050,6 +4057,13 @@
     ! units: psu m3 s-1
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {S_hbd_diffy,S_hbd_diffy_xyave}
+"S_varprod_adv"  [Unused]
+    ! modules: {ocean_model,ocean_model_z}
+    ! dimensions: xh, yh, zl
+    ! long_name: Spurious production of S variance due to advection
+    ! units: psu2 m s-1
+    ! cell_methods: xh:mean yh:mean zl:sum area:mean
+    ! variants: {S_varprod_adv,S_varprod_adv_xyave}
 "S_zint"  [Unused]
     ! modules: ocean_model
     ! dimensions: xh, yh
@@ -4290,6 +4304,13 @@
     ! units: yr m3 s-1
     ! cell_methods: xh:sum yq:point zl:sum
     ! variants: {age_hbd_diffy,age_hbd_diffy_xyave}
+"age_varprod_adv"  [Unused]
+    ! modules: {ocean_model,ocean_model_z}
+    ! dimensions: xh, yh, zl
+    ! long_name: Spurious production of age variance due to advection
+    ! units: yr2 m s-1
+    ! cell_methods: xh:mean yh:mean zl:sum area:mean
+    ! variants: {age_varprod_adv,age_varprod_adv_xyave}
 "age_zint"  [Unused]
     ! modules: ocean_model
     ! dimensions: xh, yh
@@ -4784,7 +4805,7 @@
 "total_net_massin"  [Used]
     ! modules: ocean_model
     ! dimensions: scalar
-    ! long_name: Area integrated mass entering ocean due to predip, runoff, ice melt
+    ! long_name: Area integrated mass entering ocean due to precip, runoff, ice melt
     ! units: kg s-1
 "PRCmE_ga"  [Used]
     ! modules: ocean_model

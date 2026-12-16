@@ -378,6 +378,12 @@ ENSEMBLE_APPENDIX_PREFIX = ""   ! default = ""
 RESTART_SYMMETRIC_CHECKSUMS = False !   [Boolean] default = False
                                 ! If true, do the restart checksums on all the edge points for a non-reentrant
                                 ! grid.  This requires that SYMMETRIC_MEMORY_ is defined at compile time.
+RESTART_STAGGERED_CHECKSUMS_BUG = True !   [Boolean] default = True
+                                ! If true, recover a bug in which the restart checksums of fields at velocity or
+                                ! corner points are calculated over a range that is shifted one point to the
+                                ! west or south with symmetric memory.  Setting this to false changes the
+                                ! checksums written into the restart files, so restarts written with it true
+                                ! will fail their checksum test unless RESTART_CHECKSUMS_REQUIRED is also false.
 RESTART_UNSIGNED_ZEROS = False  !   [Boolean] default = False
                                 ! If true, convert any negative zeros that would be written to the restart file
                                 ! into ordinary unsigned zeros.  This does not change answers, but it can be
@@ -401,6 +407,8 @@ USE_MARBL_TRACERS = False       !   [Boolean] default = False
                                 ! If true, use the MARBL tracer package.
 USE_REGIONAL_DYES = False       !   [Boolean] default = False
                                 ! If true, use the regional_dyes tracer package.
+USE_FILE_DYES = False           !   [Boolean] default = False
+                                ! If true, use the file dyes tracer package.
 USE_OIL_TRACER = False          !   [Boolean] default = False
                                 ! If true, use the oil_tracer tracer package.
 USE_ADVECTION_TEST_TRACER = False !   [Boolean] default = False
@@ -410,8 +418,7 @@ USE_OCMIP2_CFC = True           !   [Boolean] default = False
 USE_CFC_CAP = False             !   [Boolean] default = False
                                 ! If true, use the MOM_CFC_cap tracer package.
 USE_generic_tracer = False      !   [Boolean] default = False
-                                ! If true and _USE_GENERIC_TRACER is defined as a preprocessor macro, use the
-                                ! MOM_generic_tracer packages.
+                                ! If true, use the MOM_generic_tracer packages.
 USE_PSEUDO_SALT_TRACER = False  !   [Boolean] default = False
                                 ! If true, use the pseudo salt tracer, typically run as a diagnostic.
 USE_BOUNDARY_IMPULSE_TRACER = False !   [Boolean] default = False
@@ -1674,7 +1681,8 @@ KAPPA_ITIDES = 6.28319E-04      !   [m-1] default = 6.283185307179586E-04
                                 ! A topographic wavenumber used with INT_TIDE_DISSIPATION. The default is 2pi/10
                                 ! km, as in St.Laurent et al. 2002.
 UTIDE = 0.0                     !   [m s-1] default = 0.0
-                                ! The constant tidal amplitude used with INT_TIDE_DISSIPATION.
+                                ! The constant tidal amplitude used with INT_TIDE_DISSIPATION and the ice shelf
+                                ! melt parameterisation.
 KAPPA_H2_FACTOR = 0.75          !   [nondim] default = 1.0
                                 ! A scaling factor for the roughness amplitude with INT_TIDE_DISSIPATION.
 TKE_ITIDE_MAX = 0.1             !   [W m-2] default = 1000.0
@@ -1682,7 +1690,8 @@ TKE_ITIDE_MAX = 0.1             !   [W m-2] default = 1000.0
                                 ! boundary layer with INT_TIDE_DISSIPATION.
 READ_TIDEAMP = True             !   [Boolean] default = False
                                 ! If true, read a file (given by TIDEAMP_FILE) containing the tidal amplitude
-                                ! with INT_TIDE_DISSIPATION.
+                                ! with INT_TIDE_DISSIPATION. If true, also used as the tidal amplitude in the
+                                ! ice shelf melt parameterisation.
 TIDEAMP_FILE = "tideamp.nc"     ! default = "tideamp.nc"
                                 ! The path to the file containing the spatially varying tidal amplitudes with
                                 ! INT_TIDE_DISSIPATION.
@@ -2136,7 +2145,8 @@ FULL_DEPTH_KHTR_MIN = False     !   [Boolean] default = False
                                 ! KHTR_MIN is only enforced at the surface. This parameter is only available
                                 ! when KHTR_USE_EBT_STRUCT=True and KHTR_MIN>0.
 KHTR_MAX = 900.0                !   [m2 s-1] default = 0.0
-                                ! The maximum along-isopycnal tracer diffusivity.
+                                ! The maximum along-isopycnal tracer diffusivity. Set to a positive value to
+                                ! activate.
 KHTR_PASSIVITY_COEFF = 3.0      !   [nondim] default = 0.0
                                 ! The coefficient that scales deformation radius over grid-spacing in passivity,
                                 ! where passivity is the ratio between along isopycnal mixing of tracers to
@@ -2370,6 +2380,9 @@ SURFACE_FORCING_ANSWER_DATE = 99991231 ! default = 99991231
 USTAR_GUSTLESS_BUG = False      !   [Boolean] default = False
                                 ! If true include a bug in the time-averaging of the gustless wind friction
                                 ! velocity
+EXCESS_SALT_ACCUM_BUG = True    !   [Boolean] default = True
+                                ! If true, recover a bug in the time-averaging of the salt left in ocean at the
+                                ! surface from brine rejection
 USE_RIGID_SEA_ICE = False       !   [Boolean] default = False
                                 ! If true, sea-ice is rigid enough to exert a nonhydrostatic pressure that
                                 ! resist vertical motion.
