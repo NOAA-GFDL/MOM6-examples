@@ -1531,6 +1531,11 @@ USE_CALVING_HEAT_CONTENT = False !   [Boolean] default = False
 BULKML_CONV_MOMENTUM_BUG = False !   [Boolean] default = False
                                 ! If true, use code with a bug that causes a loss of momentum conservation
                                 ! during mixedlayer convection.
+BULK_MIXEDLAYER_ANSWER_DATE = 20261231 ! default = 20261231
+                                ! The vintage of the expressions and order of arithmetic in the bulk mixed layer
+                                ! calculations.  Values of 20261231 and below recover the original CM2G answers,
+                                ! while higher values use expressions with fewer divisions and an order of
+                                ! arithmetic in some sums that is prescribed with parentheses.
 
 ! === module MOM_regularize_layers ===
 REGULARIZE_SURFACE_LAYERS = False !   [Boolean] default = False
