@@ -1344,7 +1344,7 @@ AGGREGATE_FW_FORCING = True     !   [Boolean] default = True
 MIX_BOUNDARY_TRACERS = True     !   [Boolean] default = True
                                 ! If true, mix the passive tracers in massless layers at the bottom into the
                                 ! interior as though a diffusivity of KD_MIN_TR were operating.
-KD_MIN_TR = 0.01                !   [m2 s-1] default = 0.01
+KD_MIN_TR = 0.010000000000000002 !   [m2 s-1] default = 0.010000000000000002
                                 ! A minimal diffusivity that should always be applied to tracers, especially in
                                 ! massless layers near the bottom. The default is 0.1*KD.
 KD_BBL_TR = 0.0                 !   [m2 s-1] default = 0.0
@@ -1394,7 +1394,7 @@ USE_CVMix_CONVECTION = False    !   [Boolean] default = False
 MAX_ENT_IT = 5                  ! default = 5
                                 ! The maximum number of iterations that may be used to calculate the interior
                                 ! diapycnal entrainment.
-TOLERANCE_ENT = 0.0010954451150103 !   [m] default = 0.0010954451150103
+TOLERANCE_ENT = 0.0010954451150103322 !   [m] default = 0.0010954451150103322
                                 ! The tolerance with which to solve for entrainment values.
 
 ! === module MOM_set_diffusivity ===

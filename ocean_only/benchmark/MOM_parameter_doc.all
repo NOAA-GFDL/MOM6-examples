@@ -1000,7 +1000,7 @@ UPWIND_1ST_CONTINUITY = False   !   [Boolean] default = False
                                 ! If true, CONTINUITY_PPM becomes a 1st-order upwind continuity solver.  This
                                 ! scheme is highly diffusive but may be useful for debugging or in single-column
                                 ! mode where its minimal stencil is useful.
-ETA_TOLERANCE = 1.0E-06         !   [m] default = 1.1E-09
+ETA_TOLERANCE = 1.0E-06         !   [m] default = 1.1000000000000001E-09
                                 ! The tolerance for the differences between the barotropic and baroclinic
                                 ! estimates of the sea surface height due to the fluxes through each face.  The
                                 ! total tolerance for SSH is 4 times this value.  The default is
@@ -1413,7 +1413,7 @@ KV_RESTRAT = 0.0                !   [m2 s-1] default = 0.0
                                 ! A small viscosity that sets a floor on the momentum mixing rate during
                                 ! restratification.  If this is positive, it will prevent some possible
                                 ! divisions by zero even if ustar, RESTRAT_USTAR_MIN, and f are all 0.
-RESTRAT_USTAR_MIN = 1.45842E-18 !   [m s-1] default = 1.45842E-18
+RESTRAT_USTAR_MIN = 1.4584200000000001E-18 !   [m s-1] default = 1.4584200000000001E-18
                                 ! The minimum value of ustar that will be used by the mixed layer
                                 ! restratification module.  This can be tiny, but if this is greater than 0, it
                                 ! will prevent divisions by zero when f and KV_RESTRAT are zero.
@@ -1460,7 +1460,7 @@ AGGREGATE_FW_FORCING = True     !   [Boolean] default = True
 MIX_BOUNDARY_TRACERS = True     !   [Boolean] default = True
                                 ! If true, mix the passive tracers in massless layers at the bottom into the
                                 ! interior as though a diffusivity of KD_MIN_TR were operating.
-KD_MIN_TR = 2.0E-06             !   [m2 s-1] default = 2.0E-06
+KD_MIN_TR = 2.0000000000000003E-06 !   [m2 s-1] default = 2.0000000000000003E-06
                                 ! A minimal diffusivity that should always be applied to tracers, especially in
                                 ! massless layers near the bottom. The default is 0.1*KD.
 KD_BBL_TR = 0.0                 !   [m2 s-1] default = 0.0
@@ -1570,7 +1570,7 @@ SIMPLE_TKE_TO_KD = False        !   [Boolean] default = False
 KD = 2.0E-05                    !   [m2 s-1] default = 0.0
                                 ! The background diapycnal diffusivity of density in the interior. Zero or the
                                 ! molecular value, ~1e-7 m2 s-1, may be used.
-KD_MIN = 2.0E-07                !   [m2 s-1] default = 2.0E-07
+KD_MIN = 2.0000000000000002E-07 !   [m2 s-1] default = 2.0000000000000002E-07
                                 ! The minimum diapycnal diffusivity.
 BRYAN_LEWIS_DIFFUSIVITY = False !   [Boolean] default = False
                                 ! If true, use a Bryan & Lewis (JGR 1979) like tanh profile of background
@@ -1639,7 +1639,7 @@ KD_SEED_KAPPA_SHEAR = 1.0       !   [m2 s-1] default = 1.0
                                 ! A moderately large seed value of diapycnal diffusivity that is used as a
                                 ! starting turbulent diffusivity in the iterations to find an energetically
                                 ! constrained solution for the shear-driven diffusivity.
-KD_TRUNC_KAPPA_SHEAR = 2.0E-07  !   [m2 s-1] default = 2.0E-07
+KD_TRUNC_KAPPA_SHEAR = 2.0000000000000002E-07 !   [m2 s-1] default = 2.0000000000000002E-07
                                 ! The value of shear-driven diffusivity that is considered negligible and is
                                 ! rounded down to 0. The default is 1% of KD_KAPPA_SHEAR_0.
 FRI_CURVATURE = -0.97           !   [nondim] default = -0.97
@@ -1802,7 +1802,7 @@ DEPTH_LIMIT_FLUXES = 0.1        !   [m] default = 0.2
 ML_RESORT = False               !   [Boolean] default = False
                                 ! If true, resort the topmost layers by potential density before the mixed layer
                                 ! calculations.
-BML_USTAR_MIN = 1.45842E-18     !   [m s-1] default = 1.45842E-18
+BML_USTAR_MIN = 1.4584200000000001E-18 !   [m s-1] default = 1.4584200000000001E-18
                                 ! The minimum value of ustar that should be used by the bulk mixed layer model
                                 ! in setting vertical TKE decay scales. This must be greater than 0.
 BML_NONBOUSINESQ = False        !   [Boolean] default = False
